@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const TELEGRAM_HANDLE = "YOUR_TELEGRAM";
+const TELEGRAM_HANDLE = "nsa_find";
 const TELEGRAM_WEB = `https://t.me/${TELEGRAM_HANDLE}`;
 const TELEGRAM_APP = `tg://resolve?domain=${TELEGRAM_HANDLE}`;
 
@@ -10,7 +10,7 @@ const cases = [
   {
     tag: "Дистрибуция",
     number: "01",
-    metric: "0 кассовых разрывов",
+    metric: "Ноль кассовых разрывов",
     title: "Деньги перестали быть сюрпризом",
     text: "Собрали платёжный календарь, настроили недельный план-факт и ввели лимиты. Собственник видит остаток денег на 8 недель вперёд.",
     before: "Решения — по выписке из банка",

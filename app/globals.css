@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #141311;
-  --paper: #f3f0e9;
-  --orange: #ff5a1f;
-  --orange-bright: #ff6b2c;
-  --muted: #aaa59b;
-  --line: rgba(20, 19, 17, 0.16);
+  --ink: #14282a;
+  --paper: #f2eee6;
+  --orange: #397f76;
+  --orange-bright: #4f9188;
+  --muted: #9ba6a2;
+  --line: rgba(20, 40, 42, 0.16);
 }
 
 * {
@@ -291,7 +291,7 @@ h2 em {
 }
 
 .hero-visual {
-  background: var(--orange);
+  background: var(--ink);
   bottom: 0;
   overflow: hidden;
   position: absolute;
@@ -312,21 +312,25 @@ h2 em {
   z-index: 1;
 }
 
-.portrait-frame,
-.portrait-frame img {
+.portrait-frame {
+  align-items: stretch;
+  background: #193638;
+  display: flex;
   height: 100%;
+  justify-content: center;
   width: 100%;
 }
 
 .portrait-frame img {
-  object-fit: cover;
-  object-position: 48% center;
-  transform: scale(1.015);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: none;
+  width: 100%;
 }
 
 .hero:hover .portrait-frame img {
-  transform: scale(1.045);
+  transform: none;
 }
 
 .portrait-shade {
@@ -379,15 +383,17 @@ h2 em {
   flex-direction: column;
   font-size: 9px;
   font-weight: 900;
-  height: 126px;
+  box-shadow: 0 12px 32px rgba(20, 40, 42, 0.18);
+  height: 116px;
   justify-content: center;
-  left: -63px;
+  left: 22px;
   line-height: 1.6;
   position: absolute;
   text-transform: uppercase;
-  top: 23%;
-  transform: rotate(-11deg);
-  width: 126px;
+  text-align: center;
+  top: 28px;
+  transform: rotate(-7deg);
+  width: 116px;
   z-index: 4;
 }
 
@@ -665,7 +671,7 @@ h2 em {
 }
 
 .case-carousel {
-  min-height: 480px;
+  min-height: 540px;
   outline: none;
   position: relative;
 }
@@ -675,7 +681,7 @@ h2 em {
 }
 
 .case-card {
-  background: #22211f;
+  background: #1b3335;
   inset: 0;
   opacity: 0;
   padding: 38px;
@@ -692,7 +698,7 @@ h2 em {
 }
 
 .case-card::after {
-  border: 1px solid rgba(255, 90, 31, 0.35);
+  border: 1px solid rgba(79, 145, 136, 0.35);
   border-radius: 50%;
   content: "";
   height: 370px;
@@ -731,8 +737,8 @@ h2 em {
 .case-content {
   align-items: end;
   display: grid;
-  gap: 70px;
-  grid-template-columns: 1fr 0.9fr;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
   padding-top: 45px;
   position: relative;
   z-index: 1;
@@ -742,11 +748,14 @@ h2 em {
   color: var(--orange);
   display: block;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 4vw, 64px);
+  font-size: clamp(38px, 3.15vw, 52px);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.05em;
+  line-height: 1;
   margin-bottom: 12px;
+  padding-left: 0.08em;
+  white-space: nowrap;
 }
 
 .case-content h3 {
@@ -906,6 +915,7 @@ h2 em {
 }
 
 .video-poster {
+  background: var(--ink);
   border: 0;
   cursor: pointer;
   min-height: 590px;
@@ -917,15 +927,16 @@ h2 em {
 .video-poster img {
   height: 100%;
   inset: 0;
-  object-fit: cover;
-  object-position: 50% 34%;
+  object-fit: contain;
+  object-position: center bottom;
   position: absolute;
   transition: transform 0.8s ease;
   width: 100%;
 }
 
 .video-poster:hover img {
-  transform: scale(1.035);
+  filter: brightness(1.04);
+  transform: none;
 }
 
 .video-gradient {
@@ -1081,7 +1092,7 @@ h2 em {
 
 footer {
   align-items: center;
-  background: #0c0c0b;
+  background: #0e2021;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
   color: rgba(255, 255, 255, 0.46);
   display: grid;
@@ -1112,7 +1123,7 @@ footer a:not(.brand):hover {
 }
 
 .video-modal-card {
-  background: #1d1c1a;
+  background: #1a3133;
   color: #fff;
   max-width: 980px;
   position: relative;
@@ -1143,8 +1154,10 @@ footer a:not(.brand):hover {
 }
 
 .video-placeholder img {
+  background: var(--ink);
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center bottom;
   width: 100%;
 }
 
@@ -1238,7 +1251,7 @@ footer a:not(.brand):hover {
 
   .hero-sticker {
     left: 20px;
-    top: -62px;
+    top: 20px;
   }
 
   .scroll-cue {
@@ -1396,6 +1409,10 @@ footer a:not(.brand):hover {
     padding: 24px;
   }
 
+  .case-metric {
+    font-size: clamp(22px, 6.2vw, 30px);
+  }
+
   .case-content {
     gap: 30px;
     padding-top: 30px;
@@ -1452,7 +1469,7 @@ footer a:not(.brand):hover {
 
   .video-placeholder img {
     height: 230px;
-    object-position: 50% 30%;
+    object-position: center bottom;
   }
 
   .video-placeholder > div {
