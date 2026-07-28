@@ -690,6 +690,7 @@ h2 em {
   border-radius: 50%;
   content: "";
   height: 370px;
+  pointer-events: none;
   position: absolute;
   right: -90px;
   top: -120px;
