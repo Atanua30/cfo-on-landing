@@ -145,6 +145,36 @@ a {
   width: 22px;
 }
 
+.back-to-top {
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(242, 238, 230, 0.94);
+  border: 1px solid rgba(20, 40, 42, 0.18);
+  border-radius: 999px;
+  bottom: 20px;
+  box-shadow: 0 12px 30px rgba(20, 40, 42, 0.16);
+  color: var(--ink);
+  cursor: pointer;
+  display: none;
+  font-size: 10px;
+  font-weight: 900;
+  gap: 8px;
+  letter-spacing: 0.08em;
+  min-height: 44px;
+  padding: 0 16px;
+  position: fixed;
+  right: 20px;
+  text-transform: uppercase;
+  z-index: 30;
+}
+
+.back-to-top-dot {
+  background: var(--orange);
+  border-radius: 50%;
+  height: 5px;
+  width: 5px;
+}
+
 .header-telegram {
   justify-self: end;
   min-height: 42px;
@@ -1476,6 +1506,21 @@ footer a:not(.brand):hover {
   .final-cta {
     min-height: 620px;
     padding: 80px 20px;
+  }
+
+  .final-cta .telegram-mark {
+    font-size: 0;
+  }
+
+  .final-cta .telegram-mark::after {
+    content: "@";
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .back-to-top {
+    display: inline-flex;
   }
 
   footer {

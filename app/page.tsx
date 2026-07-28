@@ -75,6 +75,7 @@ export default function Home() {
   const [activeCase, setActiveCase] = useState(0);
   const [videoOpen, setVideoOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -96,6 +97,16 @@ export default function Home() {
       window.removeEventListener("keydown", close);
     };
   }, [videoOpen]);
+
+  useEffect(() => {
+    const updateBackToTop = () => {
+      setShowBackToTop(window.scrollY > window.innerHeight * 0.8);
+    };
+
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
+  }, []);
 
   const changeCase = (direction: number) => {
     setActiveCase((current) => (current + direction + cases.length) % cases.length);
@@ -331,6 +342,21 @@ export default function Home() {
         <a href={TELEGRAM_WEB} target="_blank" rel="noreferrer">@{TELEGRAM_HANDLE}</a>
         <span>© {new Date().getFullYear()}</span>
       </footer>
+
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          type="button"
+          aria-label="Вернуться в начало страницы"
+          onClick={() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          }}
+        >
+          <span className="back-to-top-dot" aria-hidden="true" />
+          <span>Начало</span>
+        </button>
+      )}
 
       {videoOpen && (
         <div className="video-modal" role="dialog" aria-modal="true" aria-label="Видеовизитка" onClick={() => setVideoOpen(false)}>
