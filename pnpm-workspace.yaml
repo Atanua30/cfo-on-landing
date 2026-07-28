@@ -1,0 +1,8 @@
+nodeLinker: hoisted
+packageImportMethod: hardlink
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true
