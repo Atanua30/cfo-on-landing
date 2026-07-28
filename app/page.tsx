@@ -348,10 +348,7 @@ export default function Home() {
           className="back-to-top"
           type="button"
           aria-label="Вернуться в начало страницы"
-          onClick={() => {
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-          }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
         >
           <span className="back-to-top-dot" aria-hidden="true" />
           <span>Начало</span>
