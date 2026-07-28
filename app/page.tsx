@@ -157,7 +157,7 @@ export default function Home() {
 
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img src="/portrait.webp" alt="Финансовый директор на аутсорсе" />
+            <img src="./portrait.webp" alt="Финансовый директор на аутсорсе" />
             <div className="portrait-shade" />
           </div>
           <div className="availability">
@@ -289,7 +289,7 @@ export default function Home() {
           </button>
         </div>
         <button className="video-poster" type="button" onClick={() => setVideoOpen(true)} aria-label="Открыть видеовизитку">
-          <img src="/portrait.webp" alt="" />
+          <img src="./portrait.webp" alt="" />
           <span className="video-gradient" />
           <span className="video-play-large">▶</span>
           <span className="video-caption">«Цифры должны помогать<br />принимать решения»</span>
@@ -337,7 +337,7 @@ export default function Home() {
           <div className="video-modal-card" onClick={(event) => event.stopPropagation()}>
             <button className="modal-close" type="button" onClick={() => setVideoOpen(false)} aria-label="Закрыть">×</button>
             <div className="video-placeholder">
-              <img src="/portrait.webp" alt="Финансовый директор" />
+              <img src="./portrait.webp" alt="Финансовый директор" />
               <div>
                 <span className="video-ready-badge">ВИДЕОВИЗИТКА</span>
                 <h3>Добавьте своё видео — блок уже готов</h3>
