@@ -300,18 +300,6 @@ h2 em {
   width: 42%;
 }
 
-.hero-visual::before {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-  content: "";
-  height: 48vw;
-  position: absolute;
-  right: -24vw;
-  top: -18vw;
-  width: 48vw;
-  z-index: 1;
-}
-
 .portrait-frame {
   align-items: stretch;
   background: #193638;
