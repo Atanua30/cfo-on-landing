@@ -1376,6 +1376,39 @@ footer a:not(.brand):hover {
     font-size: 22px;
   }
 
+  .service-arrow {
+    align-items: center;
+    display: flex;
+    font-size: 0;
+    gap: 5px;
+    justify-content: flex-end;
+    width: 26px;
+  }
+
+  .service-arrow::before {
+    background: currentColor;
+    content: "";
+    height: 1px;
+    opacity: 0.35;
+    width: 16px;
+  }
+
+  .service-arrow::after {
+    background: var(--orange);
+    border-radius: 50%;
+    content: "";
+    height: 4px;
+    width: 4px;
+  }
+
+  .service-row:hover .service-arrow::before {
+    opacity: 0.55;
+  }
+
+  .service-row:hover .service-arrow::after {
+    background: #fff;
+  }
+
   .statement {
     min-height: 500px;
     padding: 90px 20px;
